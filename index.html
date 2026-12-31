@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central das Gostosas da May — 21 Dias</title>
+<meta name="description" content="E aí mulheeeeeer! 21 dias de rotina, movimento e glow-up com a May. Organização e constância, um dia de cada vez.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Central das Gostosas da May — 21 Dias">
+<meta property="og:description" content="E aí mulheeeeeer! 21 dias de rotina, movimento e glow-up com a May. Organização e constância, um dia de cada vez.">
+<meta property="og:url" content="https://central-das-gostosas-da-may.vercel.app/">
+<meta property="og:image" content="https://central-das-gostosas-da-may.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0d0a12;--surface:#171221;--card:#1d1629;--ink:#f7f2fa;--muted:#b9a8c9;--brown:#ff2e88;--dark:#120c1c;--gold:#c026ff;--rose:#ff5ca8;--rose-soft:#33122b;--line:#35264a;--ok:#2ee66b;--shadow:0 8px 28px rgba(255,46,136,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100dvh}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}input{font:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 110px}.hidden{display:none!important}
+.login{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;max-width:520px;margin:0 auto}
+.brand{text-align:center;margin-bottom:26px}.brand .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:700}
+.brand h1{font-family:Arial Black,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;font-size:42px;line-height:1.05;margin:10px 0 8px;color:var(--dark)}.brand h1 em{color:var(--brown)}
+.brand p{color:var(--muted);margin:0;font-size:15px;line-height:1.5}
+.login-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.login-card label{display:block;font-size:13px;font-weight:600;color:var(--brown);margin:14px 0 6px}.login-card label:first-child{margin-top:0}
+.login-card input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:#0d0a12;font-size:16px;color:var(--ink);outline:none}
+.login-card input:focus{border-color:var(--gold)}
+.btn-primary{width:100%;margin-top:20px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#ff2e88,#c026ff);color:#fff;font-weight:700;font-size:16px;box-shadow:var(--shadow)}
+.btn-primary:disabled{opacity:.55}.login-hint{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;line-height:1.5}
+.error{background:#3a1024;border:1px solid #ff2e88;color:#ffd7e8;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:2px solid #ff2e88;box-shadow:var(--shadow)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.greet small{display:block;color:var(--muted);font-size:13px}.greet strong{font-size:19px;color:var(--dark)}
+.banner{border-radius:24px;padding:22px;background:linear-gradient(140deg,#2b0f33,#120c1c 55%,#4a0e2e);color:#fff;border:1.5px solid #ff2e88;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,46,136,.65),transparent 70%)}
+.banner .eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:10px;color:var(--rose);font-weight:700}
+.banner h2{font-family:Arial Black,Arial,sans-serif;text-transform:uppercase;font-size:27px;margin:8px 0 6px;line-height:1.15;position:relative;z-index:1}
+.banner p{margin:0;color:#f3d9ec;font-size:14px;position:relative;z-index:1;line-height:1.5}
+.progress-card{background:linear-gradient(150deg,#1d1629,#120c1c);color:#fff;border:1.5px solid var(--line);border-radius:24px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.progress-card .row{display:flex;justify-content:space-between;align-items:baseline}
+.progress-card .day{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.progress-card .pct{font-family:Arial Black,Arial,sans-serif;font-size:34px}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin:14px 0 12px}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .5s}
+.stats{display:flex;gap:10px}.stats div{flex:1;background:rgba(255,255,255,.07);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:18px}.stats span{font-size:11px;color:#c9a8e0;text-transform:uppercase;letter-spacing:.08em}
+.day-strip{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}.day-strip::-webkit-scrollbar{display:none}
+.day-chip{flex:none;width:52px;padding:10px 0;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);text-align:center;color:var(--muted)}
+.day-chip small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.day-chip b{font-size:17px;color:var(--ink)}
+.day-chip.active{background:linear-gradient(135deg,#ff2e88,#c026ff);border-color:#ff2e88}.day-chip.active small,.day-chip.active b{color:#fff}
+.day-chip.done{border-color:var(--ok)}.day-chip.done b{color:var(--ok)}
+.section-title{font-family:Arial Black,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.01em;font-size:21px;color:var(--dark);margin:22px 0 4px}
+.section-sub{color:var(--muted);font-size:14px;margin:0 0 12px;line-height:1.5}
+.mission{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;width:100%;text-align:left}
+.mission .check{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--rose);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;margin-top:2px}
+.mission.done{border-color:var(--ok);background:#10241a}.mission.done .check{background:var(--ok);border-color:var(--ok)}
+.mission h3{margin:0 0 3px;font-size:16px}.mission p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.mission .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.water{background:linear-gradient(150deg,#241332,#171221);border:1.5px solid var(--line);border-radius:24px;padding:20px;margin-top:16px}
+.water h3{margin:0;font-size:17px}.water .amount{font-family:Arial Black,Arial,sans-serif;font-size:30px;color:var(--brown)}
+.water .goal{color:var(--muted);font-size:14px}.water input[type=range]{width:100%;accent-color:var(--gold);height:36px}
+.water .marks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.water .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chip-btn{background:#0d0a12;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;font-size:13px;color:var(--brown)}
+.week{margin-bottom:18px}.week h3{font-family:Arial Black,Arial,sans-serif;text-transform:uppercase;color:var(--dark);margin:0 0 2px;font-size:19px}
+.week p{color:var(--muted);margin:0 0 10px;font-size:14px}
+.course-day{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 16px;margin-bottom:8px}
+.course-day .num{flex:none;width:38px;height:38px;border-radius:12px;background:var(--rose-soft);color:var(--brown);display:flex;align-items:center;justify-content:center;font-weight:800}
+.course-day.done .num{background:var(--ok);color:#fff}.course-day b{display:block;font-size:15px}.course-day span{color:var(--muted);font-size:13px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px 16px 12px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.chart .fill{width:100%;max-width:34px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#ff2e88,#c026ff);min-height:5px;transition:height .5s}
+.chart small{color:var(--muted);font-size:11px}
+.ach{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:8px;opacity:.55}
+.ach.unlocked{opacity:1;border-color:var(--gold)}.ach .medal{font-size:26px}.ach b{display:block}.ach span{color:var(--muted);font-size:13px}
+.profile-card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:22px;text-align:center;box-shadow:var(--shadow)}
+.profile-card .avatar{width:92px;height:92px;font-size:34px;margin:0 auto 12px}
+.profile-card h2{margin:0 0 4px;font-family:Arial Black,Arial,sans-serif;text-transform:uppercase;color:var(--dark)}
+.profile-card .code{color:var(--muted);font-size:14px;letter-spacing:.06em}
+.btn-soft{display:inline-block;margin:14px 4px 0;padding:11px 18px;border-radius:99px;background:#0d0a12;border:1.5px solid var(--line);font-weight:600;color:var(--brown);font-size:14px}
+.list-btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:8px;text-align:left}
+.list-btn .t{font-weight:600;font-size:15px}.list-btn .s{color:var(--muted);font-size:13px;display:block;margin-top:2px;font-weight:400}
+.list-btn.danger{color:#ff7aa8}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,10,18,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20}
+.nav-inner{max-width:520px;margin:0 auto;display:flex}
+.nav button{flex:1;padding:8px 0 4px;border-radius:14px;color:var(--muted);font-size:11px;font-weight:600}
+.nav button .ico{display:block;font-size:21px;line-height:1.15}
+.nav button.active{color:var(--brown);background:var(--rose-soft)}
+.overlay{position:fixed;inset:0;background:rgba(8,5,14,.85);display:flex;align-items:center;justify-content:center;padding:22px;z-index:40}
+.overlay-card{background:var(--surface);border-radius:28px;padding:32px 24px;text-align:center;max-width:420px;width:100%;box-shadow:var(--shadow)}
+.overlay-card .trophy{font-size:64px}.overlay-card h2{font-family:Arial Black,Arial,sans-serif;text-transform:uppercase;color:var(--dark);margin:10px 0 8px;font-size:28px}
+.overlay-card p{color:var(--muted);line-height:1.55}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#ff2e88;color:#fff;font-weight:700;padding:12px 20px;border-radius:99px;font-size:14px;z-index:50;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login">
+  <div class="brand">
+    <div class="eyebrow">E aí mulheeeeeer</div>
+    <h1>Central das<br><em>Gostosas</em> da May</h1>
+    <p>21 dias de rotina, movimento e glow-up.<br>Um dia de cada vez, do seu jeito, sem neura.</p>
+  </div>
+  <form class="login-card" id="loginForm">
+    <label for="loginName">Seu nome</label>
+    <input id="loginName" autocomplete="name" placeholder="Como você quer ser chamada?" maxlength="60">
+    <label for="loginCode">Seu código de acesso</label>
+    <input id="loginCode" autocomplete="off" autocapitalize="characters" placeholder="Ex.: MAY-7K4P9" maxlength="64" required>
+    <div id="loginError" class="error hidden" role="alert"></div>
+    <button class="btn-primary" id="loginBtn" type="submit">Entrar no desafio</button>
+  </form>
+  <p class="login-hint">O código é único, só seu, e foi enviado após a compra.<br>Guarde ele bem: é com ele que seu progresso fica salvo.</p>
+</section>
+
+<div id="appScreen" class="hidden">
+  <main class="wrap">
+    <header class="topbar">
+      <div class="avatar" id="topAvatar">M</div>
+      <div class="greet"><small>E aí mulheeeeeer,</small><strong id="greetName">Aluna</strong></div>
+    </header>
+
+    <section data-screen="hoje">
+      <div class="banner">
+        <div class="eyebrow">Central das Gostosas da May</div>
+        <h2 id="bannerTitle">Hoje é dia de constância</h2>
+        <p id="bannerText">Pequenos passos todo dia viram glow-up de verdade.</p>
+      </div>
+      <div class="progress-card">
+        <div class="row"><span class="day" id="progressDay">Dia 1 de 21</span><span class="pct" id="progressPct">0%</span></div>
+        <div class="bar"><i id="progressBar" style="width:0%"></i></div>
+        <div class="stats">
+          <div><b id="statStreak">0</b><span>Sequência</span></div>
+          <div><b id="statDays">0</b><span>Dias feitos</span></div>
+          <div><b id="statActions">0/84</b><span>Missões</span></div>
+        </div>
+      </div>
+      <div class="day-strip" id="dayStrip" aria-label="Dias do desafio"></div>
+      <h2 class="section-title" id="todayTitle">Suas missões de hoje</h2>
+      <p class="section-sub" id="todaySub"></p>
+      <div id="missionList"></div>
+      <div class="water">
+        <div class="row">
+          <div><h3>💧 Sua água de hoje</h3>
+          <div><span class="amount" id="waterAmount">0 L</span> <span class="goal" id="waterGoalLabel">de 2 L</span></div></div>
+          <button class="chip-btn" id="waterGoalBtn" type="button">Editar meta</button>
+        </div>
+        <input type="range" id="waterRange" min="0" max="2000" step="50" value="0" aria-label="Água tomada hoje, em mililitros">
+        <div class="marks"><span>0</span><span id="waterMid">1 L</span><span id="waterMax">2 L</span></div>
+        <div class="row" style="margin-top:12px">
+          <button class="chip-btn" id="waterCup" type="button">+ 1 copo (250 ml)</button>
+          <span class="goal" id="waterPct">0% da sua meta</span>
+        </div>
+        <p class="goal" style="margin:12px 0 0">A meta é você quem define, do seu jeito. Arraste a barra conforme for tomando.</p>
+      </div>
+    </section>
+
+    <section data-screen="acoes" class="hidden">
+      <h2 class="section-title" id="actionsTitle">Ações do dia</h2>
+      <p class="section-sub">Quatro missões do dia, diferentes a cada dia. Fez, marcou, postou no grupo. Sem perfeição, com constância.</p>
+      <div class="day-strip" id="dayStripActions"></div>
+      <div id="missionListActions"></div>
+    </section>
+
+    <section data-screen="curso" class="hidden">
+      <h2 class="section-title">Seus 21 dias</h2>
+      <p class="section-sub">Três semanas para organizar a rotina, segurar a constância nos dias difíceis e fechar no glow-up.</p>
+      <div id="courseList"></div>
+    </section>
+
+    <section data-screen="progresso" class="hidden">
+      <h2 class="section-title">Seu progresso</h2>
+      <p class="section-sub" id="progressSummary"></p>
+      <div class="progress-card" style="margin-top:0">
+        <div class="row"><span class="day">Desafio completo</span><span class="pct" id="progressPct2">0%</span></div>
+        <div class="bar"><i id="progressBar2" style="width:0%"></i></div>
+        <div class="stats">
+          <div><b id="statStreak2">0</b><span>Sequência</span></div>
+          <div><b id="statDays2">0</b><span>Dias feitos</span></div>
+          <div><b id="statLeft">21</b><span>Dias restam</span></div>
+        </div>
+      </div>
+      <h2 class="section-title">Missões nos últimos 7 dias</h2>
+      <p class="section-sub">Cada coluna é um dia do desafio, até 4 missões.</p>
+      <div class="chart" id="weekChart"></div>
+      <h2 class="section-title">Conquistas</h2>
+      <p class="section-sub">Elas desbloqueiam conforme você avança.</p>
+      <div id="achList"></div>
+    </section>
+
+    <section data-screen="perfil" class="hidden">
+      <div class="profile-card">
+        <div class="avatar" id="profileAvatar">M</div>
+        <h2 id="profileName">Aluna</h2>
+        <div class="code" id="profileCode"></div>
+        <div>
+          <button class="btn-soft" id="photoBtn" type="button">Adicionar minha foto</button>
+          <button class="btn-soft hidden" id="photoRemoveBtn" type="button">Remover foto</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" class="hidden">
+      </div>
+      <h2 class="section-title">Sua conta</h2>
+      <p class="section-sub">Tudo fica salvo com o seu código, só para você.</p>
+      <button class="list-btn" id="editNameBtn" type="button"><span class="t">Editar meu nome</span><span>›</span></button>
+      <button class="list-btn" id="groupBtn" type="button"><span class="t">Grupo fechado no WhatsApp<span class="s">Link do grupo entra aqui</span></span><span>›</span></button>
+      <button class="list-btn danger" id="resetBtn" type="button"><span class="t">Resetar meu progresso<span class="s">Volta ao Dia 1, mantendo nome, foto e meta de água</span></span><span>›</span></button>
+      <button class="list-btn" id="logoutBtn" type="button"><span class="t">Sair / trocar de código</span><span>›</span></button>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Navegação principal"><div class="nav-inner">
+    <button data-nav="hoje" class="active"><span class="ico">💖</span>Hoje</button>
+    <button data-nav="acoes"><span class="ico">✓</span>Ações</button>
+    <button data-nav="curso"><span class="ico">📖</span>Curso</button>
+    <button data-nav="progresso"><span class="ico">📈</span>Progresso</button>
+    <button data-nav="perfil"><span class="ico">👤</span>Perfil</button>
+  </div></nav>
+</div>
+
+<div id="doneOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="overlay-card">
+    <div class="trophy">🏆</div>
+    <h2>Você completou os 21 dias!</h2>
+    <p>E aí mulheeeeeer, você fez os 21 dias! Olha tudo o que você construiu, um dia de cada vez. Se quiser, recomece o ciclo e siga no glow-up.</p>
+    <button class="btn-primary" id="restartBtn" type="button">Recomeçar os 21 dias</button>
+    <button class="btn-soft" id="closeDoneBtn" type="button">Continuar vendo meu progresso</button>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+"use strict";
+const API = "/api";
+const MISSIONS = [
+  { id:"rotina", tag:"Missão 1", title:"Missão do dia", text:"Confira a tarefa de hoje." },
+  { id:"movimento", tag:"Missão 2", title:"Missão do dia", text:"Confira a tarefa de hoje." },
+  { id:"autocuidado", tag:"Missão 3", title:"Missão do dia", text:"Confira a tarefa de hoje." },
+  { id:"checkin", tag:"Missão 4", title:"Check-in no grupo", text:"Mande seu check-in no grupo fechado das gostosas." }
+];
+const DAY_MISSIONS = [
+ [
+  [
+   "Café da manhã sem pressa",
+   "Sente à mesa, sem celular, e comece o ciclo com calma."
+  ],
+  [
+   "Primeiro exercício",
+   "Algum exercício do seu jeito, leve para abrir os 21 dias."
+  ],
+  [
+   "Leia algumas páginas",
+   "Escolha um livro e leia algumas páginas só para você."
+  ],
+  [
+   "Apresente-se no grupo",
+   "Foto ou mensagem se apresentando para as gostosas."
+  ]
+ ],
+ [
+  [
+   "Organize um cantinho",
+   "Arrume um espaço pequeno da casa ou da bolsa, poucos minutos contam."
+  ],
+  [
+   "Dance uma música inteira",
+   "Sua música favorita no talo, dançando até acabar."
+  ],
+  [
+   "Skincare sem pressa",
+   "Cuide da pele olhando para você no espelho, sem correr."
+  ],
+  [
+   "Check-in com foto do cantinho",
+   "Foto do cantinho organizado provando o dia feito."
+  ]
+ ],
+ [
+  [
+   "Arrume a cama ao acordar",
+   "Primeira vitória do dia, logo cedo, antes do celular."
+  ],
+  [
+   "Caminhe um pouco",
+   "Uma volta no quarteirão ou dentro de casa, no seu ritmo."
+  ],
+  [
+   "Jejum de dopamina",
+   "Um tempo longe das redes sociais, perceba a diferença."
+  ],
+  [
+   "Check-in do dia 3",
+   "Conte no grupo como foram os três primeiros dias."
+  ]
+ ],
+ [
+  [
+   "Prepare a roupa de amanhã",
+   "Deixe roupa e garrafa separadas hoje à noite."
+  ],
+  [
+   "Alongue o corpo todo",
+   "Alongamentos leves do seu jeito, respirando fundo."
+  ],
+  [
+   "Acompanhe sua água",
+   "Garrafinha por perto e barra de água do app em dia."
+  ],
+  [
+   "Check-in com foto do exercício",
+   "Foto pós-exercício no grupo, suada e orgulhosa."
+  ]
+ ],
+ [
+  [
+   "Café da manhã completo",
+   "Não pule nada hoje: café inteiro, sentada e com calma."
+  ],
+  [
+   "Exercício que você gosta",
+   "Repita o movimento que mais te deu prazer até aqui."
+  ],
+  [
+   "Leia um capítulo inteiro",
+   "Avance um capítulo do seu livro hoje."
+  ],
+  [
+   "Check-in com foto da manhã",
+   "Foto pronta para o dia, mostrando que começou."
+  ]
+ ],
+ [
+  [
+   "Liste três vitórias da semana",
+   "Anote o que você já fez por você nesses dias."
+  ],
+  [
+   "Exercício com sua playlist",
+   "Mexa-se com as músicas que te animam."
+  ],
+  [
+   "Arrume-se para você",
+   "Cabelo, batom, roupa que você ama, mesmo em casa."
+  ],
+  [
+   "Celebre no grupo",
+   "Compartilhe uma vitória da semana com as meninas."
+  ]
+ ],
+ [
+  [
+   "Café da manhã demorado",
+   "Sem horário e sem pressa, do jeito que você merece."
+  ],
+  [
+   "Movimento leve de domingo",
+   "Caminhada tranquila ou alongamento, só se o corpo pedir."
+  ],
+  [
+   "Cuide do seu sono",
+   "Prepare o quarto e durma no horário que você definiu."
+  ],
+  [
+   "Check-in da primeira semana",
+   "Conte como foi fechar a semana 1 do desafio."
+  ]
+ ],
+ [
+  [
+   "Versão mínima do dia",
+   "Dia corrido? Faça o mínimo de cada missão e marque mesmo assim."
+  ],
+  [
+   "Cinco minutos de exercício",
+   "Cinco minutos já mantêm o ritmo, sem desculpa."
+  ],
+  [
+   "Jejum de dopamina expresso",
+   "Mesmo no corre, um tempo sem rolar o feed."
+  ],
+  [
+   "Check-in mesmo no dia corrido",
+   "Foto rápida no grupo: dia corrido também conta."
+  ]
+ ],
+ [
+  [
+   "Retome sem se cobrar",
+   "Escorregou? Hoje você volta, sem compensar nada."
+  ],
+  [
+   "Exercício de recomeço",
+   "Leve, como no dia 1, sem cobrança nenhuma."
+  ],
+  [
+   "Leia para retomar o ritmo",
+   "Algumas páginas com calma para voltar ao eixo."
+  ],
+  [
+   "Check-in de retomada",
+   "Avise no grupo que voltou. Todas passam por isso."
+  ]
+ ],
+ [
+  [
+   "Organize a semana no papel",
+   "Encaixe as missões nos dias como eles realmente são."
+  ],
+  [
+   "Exercício já programado",
+   "Deixe o exercício de amanhã escolhido e separado."
+  ],
+  [
+   "Planeje um autocuidado especial",
+   "Escolha um cuidado caprichado para esta semana."
+  ],
+  [
+   "Meta da semana no grupo",
+   "Conte uma meta simples para os próximos dias."
+  ]
+ ],
+ [
+  [
+   "Café da manhã com luz do dia",
+   "Perto da janela, aproveitando a manhã de verdade."
+  ],
+  [
+   "Exercite-se mais cedo",
+   "Para o corpo cansar e o sono vir gostoso à noite."
+  ],
+  [
+   "Desligue as telas antes de dormir",
+   "Uma hora sem tela para dormir com qualidade."
+  ],
+  [
+   "Check-in antes de dormir",
+   "Mande o check-in e largue o celular."
+  ]
+ ],
+ [
+  [
+   "Limpe sua lista de tarefas",
+   "Tire o que só pesa. Rotina boa é rotina possível."
+  ],
+  [
+   "Exercício sem exagero",
+   "O suficiente, sem tentar compensar a semana."
+  ],
+  [
+   "Menos tela, mais você",
+   "Jejum de dopamina mais longo hoje, no seu limite."
+  ],
+  [
+   "Check-in do que você cortou",
+   "Conte o excesso que tirou da sua rotina."
+  ]
+ ],
+ [
+  [
+   "Café de celebração",
+   "Metade do caminho: café caprichado para comemorar."
+  ],
+  [
+   "Exercício com orgulho",
+   "Já são 13 dias aparecendo por você, mulher."
+  ],
+  [
+   "Anote uma frase que te inspirou",
+   "Do livro ou do dia, para reler nos dias difíceis."
+  ],
+  [
+   "Check-in metade do caminho",
+   "Comemore no grupo com as gostosas."
+  ]
+ ],
+ [
+  [
+   "Manhã sem celular",
+   "Primeira hora do dia longe das telas, só você."
+  ],
+  [
+   "Exercício vira costume",
+   "Perceba como o corpo já pede para se mexer."
+  ],
+  [
+   "Skincare completa",
+   "Limpeza, hidratação e protetor, sem pular etapas."
+  ],
+  [
+   "Check-in sem produção",
+   "Foto simples do dia feito, vida real."
+  ]
+ ],
+ [
+  [
+   "Varie o café da manhã",
+   "Troque algo no café para não cair na mesmice."
+  ],
+  [
+   "Teste um exercício novo",
+   "Um movimento diferente do que você vinha fazendo."
+  ],
+  [
+   "Troque o cuidado do dia",
+   "Se lia, jejum de dopamina. Se jejuava, leia."
+  ],
+  [
+   "Check-in de ajuste",
+   "Conte o que mudou na sua rotina."
+  ]
+ ],
+ [
+  [
+   "Rotina que cabe na vida",
+   "Possível nos dias reais, com trabalho, casa e tudo."
+  ],
+  [
+   "Exercício encaixado no dia",
+   "Num horário que já existe na sua rotina."
+  ],
+  [
+   "Cuidado encaixado no dia",
+   "Junte leitura ou jejum a algo que já faz todo dia."
+  ],
+  [
+   "Check-in da vida real",
+   "Foto da rotina de verdade, sem filtro."
+  ]
+ ],
+ [
+  [
+   "Prepare a reta final",
+   "Organize os próximos dias para fechar o ciclo bem."
+  ],
+  [
+   "Exercício com energia",
+   "Use a energia da reta final e capricha."
+  ],
+  [
+   "Arrume-se como se fosse sair",
+   "Mesmo em casa, vista-se para se sentir gostosa."
+  ],
+  [
+   "Check-in reta final",
+   "Avise no grupo: faltam só cinco dias."
+  ]
+ ],
+ [
+  [
+   "Você em primeiro lugar",
+   "Hoje suas missões vêm antes de todo o resto."
+  ],
+  [
+   "Exercício que te anima",
+   "O movimento que mais levanta seu humor."
+  ],
+  [
+   "Tempo só seu sem tela",
+   "Um bloco do dia só seu, em jejum de dopamina."
+  ],
+  [
+   "Check-in eu primeiro",
+   "Foto do momento que reservou só para você."
+  ]
+ ],
+ [
+  [
+   "Planeje seu depois",
+   "Anote como quer continuar depois do dia 21."
+  ],
+  [
+   "Exercício para continuar",
+   "Escolha o que entra na sua rotina permanente."
+  ],
+  [
+   "Cuidado para continuar",
+   "Leitura ou jejum: o que fica na sua vida."
+  ],
+  [
+   "Check-in do seu plano",
+   "Compartilhe como vai continuar o glow-up."
+  ]
+ ],
+ [
+  [
+   "Penúltimo dia com orgulho",
+   "Observe o quanto você mudou desde o dia 1."
+  ],
+  [
+   "Exercício de gratidão",
+   "Agradecendo ao seu corpo por esses 20 dias."
+  ],
+  [
+   "Compare com o dia 1",
+   "Espelho ou foto: reconheça sua evolução."
+  ],
+  [
+   "Check-in penúltimo dia",
+   "Foto comparando com o dia 1, se quiser compartilhar."
+  ]
+ ],
+ [
+  [
+   "Café da manhã da vitória",
+   "Último dia: café de celebração, você conseguiu."
+  ],
+  [
+   "Exercício de celebração",
+   "Dance, caminhe, celebre se mexendo do seu jeito."
+  ],
+  [
+   "Glow-up de encerramento",
+   "Skincare, cabelo e produção para fechar o ciclo."
+  ],
+  [
+   "Check-in final das gostosas",
+   "Foto ou mensagem de encerramento. Você fez, mulher!"
+  ]
+ ]
+];
+const WEEKS = [
+  { title:"Semana 1 · Organizar a casa e a rotina", text:"Arrumar horários, cantinhos e a cabeça para entrar no ritmo sem neura." },
+  { title:"Semana 2 · Constância nos dias difíceis", text:"Dia corrido, dia de preguiça, dia de recomeço: o mínimo feito vale mais que o perfeito adiado." },
+  { title:"Semana 3 · Glow-up e reta final", text:"Repetir o que funcionou, caprichar no cuidado e preparar a rotina para continuar depois dos 21 dias." }
+];
+const DAY_TITLES = ["E aí, bora começar", "Organiza esse cantinho", "Primeira vitória do dia", "Prepara a véspera", "Café completo, mulher", "Semana um quase lá", "Domingo sem culpa", "Dia corrido, passo pequeno", "Retoma sem se cobrar", "Organiza a semana", "Dorme gostoso", "Corta o excesso", "Metade do caminho", "Constância silenciosa", "Ajusta e segue", "Rotina da vida real", "Reta final, mulher", "Você em primeiro lugar", "Prepara seu depois", "Penúltimo dia", "Você conseguiu, gostosa"];
+const DAY_TEXTS = [
+ "Hoje é só entrar no ritmo: café da manhã, exercício do seu jeito, leitura e apresentação no grupo.",
+ "Um cantinho organizado muda o humor. Escolha o menor e capricha.",
+ "Cama arrumada logo cedo já é vitória. Depois, o resto do dia flui.",
+ "Deixe roupa, garrafa e o que precisar separados para amanhã não ter desculpa.",
+ "Café da manhã completo, exercício que você gosta e um capítulo lido. Dia redondo.",
+ "Olhe para trás: você já fez muita coisa por você nesta semana.",
+ "Descanso também faz parte. Hoje o ritmo é leve, sem culpa.",
+ "Dia apertado? Versão mínima de tudo, mas marca mesmo assim.",
+ "Escorregou ontem? Tudo bem, mulher. Hoje você retoma, sem compensar nada.",
+ "Encaixe as missões nos seus dias reais, não nos dias perfeitos.",
+ "Exercício mais cedo, tela desligada à noite e sono de qualidade.",
+ "Tire da lista o que só pesa. Rotina boa é rotina possível.",
+ "Metade do caminho! Reconheça cada dia que você apareceu por você.",
+ "Sem plateia, sem anúncio: só você cumprindo o que prometeu a si mesma.",
+ "O que não encaixou, ajuste. O que funcionou, repita com gosto.",
+ "Sua rotina precisa caber na sua vida real, com trabalho, casa e tudo.",
+ "Faltam cinco dias. Capricha no cuidado e na imagem, você merece.",
+ "Hoje você vem primeiro. O resto se ajeita depois, confia.",
+ "Pense em como quer continuar depois do dia 21 e anote o plano.",
+ "Penúltimo dia: compare com o dia 1 e reconheça sua evolução.",
+ "Último dia do ciclo. Celebre, poste no grupo e orgulhe-se, gostosa."
+];
+let state = null;
+let code = localStorage.getItem("may_code") || "";
+let selectedDay = 1;
+let doneShown = false;
+const $ = (id) => document.getElementById(id);
+let toastTimer;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.add("hidden"),3200); }
+async function api(payload){
+  const res = await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error || "Algo deu errado. Tente de novo.");
+  return data;
+}
+function doneSet(){ const s=new Set(); (state&&state.actions||[]).forEach(a=>{ if(a.done) s.add(a.day+":"+a.action); }); return s; }
+function dayDoneCount(day,set){ return MISSIONS.filter(m=>set.has(day+":"+m.id)).length; }
+function completeDays(set){ let n=0; for(let d=1;d<=21;d++) if(dayDoneCount(d,set)===4)n++; return n; }
+function streak(set){ let n=0; for(let d=1;d<=21;d++){ if(dayDoneCount(d,set)===4)n++; else break; } return n; }
+function firstIncomplete(set){ for(let d=1;d<=21;d++) if(dayDoneCount(d,set)<4) return d; return 21; }
+function waterFor(day){ const w=(state&&state.water||[]).find(w=>w.day===day); return w?w.amount_ml:0; }
+function fmtL(ml){ return (ml/1000).toLocaleString("pt-BR",{minimumFractionDigits:ml%1000?2:0,maximumFractionDigits:2})+" L"; }
+function avatarHTML(el){ const p=state.participant; if(p.photo_url) el.innerHTML='<img src="'+p.photo_url+'" alt="Sua foto">'; else el.textContent=(p.name||"M").trim().charAt(0).toUpperCase(); }
+function renderMissions(containerId,set){
+  $(containerId).innerHTML = MISSIONS.map((m,i)=>{
+    const done=set.has(selectedDay+":"+m.id);
+    const dm=DAY_MISSIONS[selectedDay-1][i];
+    return '<button type="button" class="mission '+(done?"done":"")+'" data-mission="'+m.id+'" aria-pressed="'+done+'"><span class="check">'+(done?"✓":"")+'</span><span><span class="tag">'+m.tag+'</span><h3>'+dm[0]+'</h3><p>'+dm[1]+'</p></span></button>';
+  }).join("");
+  $(containerId).querySelectorAll("[data-mission]").forEach(btn=>btn.addEventListener("click",()=>toggleMission(btn.dataset.mission)));
+}
+function renderDayStrip(containerId,set){
+  $(containerId).innerHTML = Array.from({length:21},(_,i)=>i+1).map(d=>
+    '<button type="button" class="day-chip '+(d===selectedDay?"active":"")+" "+(dayDoneCount(d,set)===4?"done":"")+'" data-day="'+d+'"><small>Dia</small><b>'+d+'</b></button>').join("");
+  $(containerId).querySelectorAll("[data-day]").forEach(btn=>btn.addEventListener("click",()=>{selectedDay=Number(btn.dataset.day);render();}));
+  const active=$(containerId).querySelector(".day-chip.active");
+  if(active) active.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+}
+function render(){
+  if(!state) return;
+  const p=state.participant, set=doneSet();
+  const totalDone=set.size, pct=Math.round(totalDone/84*100);
+  const days=completeDays(set), strk=streak(set);
+  $("greetName").textContent=p.name||"Aluna";
+  avatarHTML($("topAvatar")); avatarHTML($("profileAvatar"));
+  $("profileName").textContent=p.name||"Aluna";
+  $("profileCode").textContent="Código "+p.code;
+  $("photoBtn").textContent=p.photo_url?"Trocar minha foto":"Adicionar minha foto";
+  $("photoRemoveBtn").classList.toggle("hidden",!p.photo_url);
+  $("bannerTitle").textContent=DAY_TITLES[selectedDay-1];
+  $("bannerText").textContent=DAY_TEXTS[selectedDay-1];
+  $("progressDay").textContent="Dia "+selectedDay+" de 21";
+  $("progressPct").textContent=pct+"%"; $("progressBar").style.width=pct+"%";
+  $("progressPct2").textContent=pct+"%"; $("progressBar2").style.width=pct+"%";
+  $("statStreak").textContent=strk; $("statStreak2").textContent=strk;
+  $("statDays").textContent=days; $("statDays2").textContent=days;
+  $("statActions").textContent=totalDone+"/84"; $("statLeft").textContent=21-days;
+  $("todayTitle").textContent="Missões do Dia "+selectedDay;
+  $("todaySub").textContent=WEEKS[Math.floor((selectedDay-1)/7)].title;
+  $("actionsTitle").textContent="Ações do Dia "+selectedDay;
+  $("progressSummary").textContent = days===21 ? "Desafio completo. Você fez todos os 21 dias!" :
+    "Você já completou "+days+" "+(days===1?"dia":"dias")+" e "+totalDone+" missões. Continue, um dia de cada vez.";
+  renderDayStrip("dayStrip",set); renderDayStrip("dayStripActions",set);
+  renderMissions("missionList",set); renderMissions("missionListActions",set);
+  const goal=p.water_goal_ml||2000, amount=Math.min(waterFor(selectedDay),goal);
+  const range=$("waterRange"); range.max=goal; range.value=amount;
+  $("waterAmount").textContent=fmtL(amount);
+  $("waterGoalLabel").textContent="de "+fmtL(goal);
+  $("waterMid").textContent=fmtL(Math.round(goal/2));
+  $("waterMax").textContent=fmtL(goal);
+  $("waterPct").textContent=Math.round(amount/goal*100)+"% da sua meta";
+  $("courseList").innerHTML = WEEKS.map((w,wi)=>
+    '<div class="week"><h3>'+w.title+'</h3><p>'+w.text+'</p>'+
+    Array.from({length:7},(_,i)=>wi*7+i+1).map(d=>
+      '<button type="button" class="course-day '+(dayDoneCount(d,set)===4?"done":"")+'" data-course-day="'+d+'"><span class="num">'+(dayDoneCount(d,set)===4?"✓":d)+'</span><span><b>Dia '+d+' · '+DAY_TITLES[d-1]+'</b><span>'+dayDoneCount(d,set)+' de 4 missões</span></span></button>').join("")+
+    '</div>').join("");
+  $("courseList").querySelectorAll("[data-course-day]").forEach(btn=>btn.addEventListener("click",()=>{selectedDay=Number(btn.dataset.courseDay);showScreen("hoje");render();}));
+  const end=Math.max(7,selectedDay), start=end-6;
+  $("weekChart").innerHTML = Array.from({length:7},(_,i)=>start+i).map(d=>{
+    const n=dayDoneCount(d,set);
+    return '<div class="col"><div class="fill" style="height:'+Math.max(5,n/4*100)+'%"></div><small>Dia '+d+'</small></div>';
+  }).join("");
+  const achs=[
+    {icon:"🌱",title:"Primeiro passo",text:"Complete o Dia 1",ok:dayDoneCount(1,set)===4},
+    {icon:"💖",title:"Uma semana de constância",text:"Complete 7 dias",ok:days>=7},
+    {icon:"💪",title:"Duas semanas firmes",text:"Complete 14 dias",ok:days>=14},
+    {icon:"🏆",title:"21 dias de disciplina",text:"Complete o desafio inteiro",ok:days>=21}
+  ];
+  $("achList").innerHTML = achs.map(a=>'<div class="ach '+(a.ok?"unlocked":"")+'"><span class="medal">'+a.icon+'</span><span><b>'+a.title+'</b><span>'+(a.ok?"Desbloqueada. Parabéns!":a.text)+'</span></span></div>').join("");
+  if(totalDone===84 && !doneShown){ doneShown=true; $("doneOverlay").classList.remove("hidden"); }
+  if(totalDone<84) doneShown=false;
+}
+function showScreen(name){
+  document.querySelectorAll("[data-screen]").forEach(s=>s.classList.toggle("hidden",s.dataset.screen!==name));
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===name));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.nav)));
+async function refresh(payload){ state=await api(payload); render(); }
+async function toggleMission(mission){
+  const done=!doneSet().has(selectedDay+":"+mission);
+  const day=selectedDay;
+  const prev=state.actions.slice();
+  state.actions=state.actions.filter(a=>!(a.day===day&&a.action===mission));
+  if(done) state.actions.push({day:day,action:mission,done:true});
+  render();
+  try{ await refresh({action:"toggleAction",code:code,day:day,mission:mission,done:done}); }
+  catch(e){ state.actions=prev; render(); toast(e.message); }
+}
+let waterTimer;
+$("waterRange").addEventListener("input",e=>{
+  const amount=Number(e.target.value), goal=state.participant.water_goal_ml||2000;
+  $("waterAmount").textContent=fmtL(amount);
+  $("waterPct").textContent=Math.round(amount/goal*100)+"% da sua meta";
+  clearTimeout(waterTimer);
+  waterTimer=setTimeout(async()=>{
+    try{ await refresh({action:"setWater",code:code,day:selectedDay,amount_ml:amount}); }
+    catch(err){ toast(err.message); }
+  },450);
+});
+$("waterCup").addEventListener("click",async()=>{
+  const goal=state.participant.water_goal_ml||2000;
+  const amount=Math.min(goal,waterFor(selectedDay)+250);
+  try{ await refresh({action:"setWater",code:code,day:selectedDay,amount_ml:amount}); }
+  catch(e){ toast(e.message); }
+});
+$("waterGoalBtn").addEventListener("click",async()=>{
+  const current=((state.participant.water_goal_ml||2000)/1000).toLocaleString("pt-BR");
+  const answer=prompt("Qual é a sua meta de água por dia, em litros? (ex.: 2 ou 2,5)",current);
+  if(answer===null) return;
+  const liters=parseFloat(String(answer).replace(",","."));
+  if(!Number.isFinite(liters)){ toast("Meta inválida."); return; }
+  try{ await refresh({action:"setWaterGoal",code:code,water_goal_ml:Math.round(liters*1000)}); toast("Meta atualizada 💧"); }
+  catch(e){ toast(e.message); }
+});
+$("photoBtn").addEventListener("click",()=>$("photoInput").click());
+$("photoInput").addEventListener("change",e=>{
+  const file=e.target.files[0]; e.target.value="";
+  if(!file) return;
+  const img=new Image();
+  img.onload=async()=>{
+    const size=256, canvas=document.createElement("canvas");
+    canvas.width=size; canvas.height=size;
+    const ctx=canvas.getContext("2d");
+    const side=Math.min(img.width,img.height);
+    ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
+    URL.revokeObjectURL(img.src);
+    try{ await refresh({action:"setPhoto",code:code,photo_url:canvas.toDataURL("image/jpeg",.82)}); toast("Foto salva 💖"); }
+    catch(err){ toast(err.message); }
+  };
+  img.onerror=()=>toast("Não consegui ler essa imagem.");
+  img.src=URL.createObjectURL(file);
+});
+$("photoRemoveBtn").addEventListener("click",async()=>{
+  try{ await refresh({action:"removePhoto",code:code}); toast("Foto removida."); }
+  catch(e){ toast(e.message); }
+});
+$("editNameBtn").addEventListener("click",async()=>{
+  const answer=prompt("Como você quer ser chamada?",state.participant.name||"");
+  if(answer===null||!answer.trim()) return;
+  try{ await refresh({action:"updateName",code:code,name:answer.trim()}); toast("Nome atualizado."); }
+  catch(e){ toast(e.message); }
+});
+$("groupBtn").addEventListener("click",()=>toast("O link do grupo entra aqui em breve 💬"));
+async function doReset(){
+  try{
+    await refresh({action:"resetProgress",code:code});
+    selectedDay=1; $("doneOverlay").classList.add("hidden"); showScreen("hoje"); render();
+    toast("Progresso resetado. Dia 1, vamos de novo 💖");
+  }catch(e){ toast(e.message); }
+}
+$("resetBtn").addEventListener("click",()=>{
+  if(confirm("Resetar seu progresso? Suas missões e registros de água serão apagados e você volta ao Dia 1. Nome, foto e meta de água continuam.")) doReset();
+});
+$("restartBtn").addEventListener("click",doReset);
+$("closeDoneBtn").addEventListener("click",()=>$("doneOverlay").classList.add("hidden"));
+$("logoutBtn").addEventListener("click",()=>{
+  localStorage.removeItem("may_code"); code=""; state=null;
+  $("appScreen").classList.add("hidden"); $("loginScreen").classList.remove("hidden");
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=$("loginBtn"), errBox=$("loginError");
+  errBox.classList.add("hidden"); btn.disabled=true; btn.textContent="Entrando…";
+  code=$("loginCode").value.trim().toUpperCase();
+  try{
+    state=await api({action:"login",code:code,name:$("loginName").value.trim()});
+    localStorage.setItem("may_code",code);
+    selectedDay=firstIncomplete(doneSet());
+    $("loginScreen").classList.add("hidden");
+    $("appScreen").classList.remove("hidden");
+    showScreen("hoje"); render();
+  }catch(err){
+    errBox.textContent=err.message; errBox.classList.remove("hidden");
+  }finally{ btn.disabled=false; btn.textContent="Entrar no desafio"; }
+});
+(async()=>{
+  if(!code) return;
+  try{
+    state=await api({action:"getState",code:code});
+    selectedDay=firstIncomplete(doneSet());
+    $("loginScreen").classList.add("hidden");
+    $("appScreen").classList.remove("hidden");
+    render();
+  }catch{ localStorage.removeItem("may_code"); code=""; }
+})();
+</script>
+</body>
+</html>
